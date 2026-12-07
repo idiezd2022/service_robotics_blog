@@ -699,48 +699,23 @@
             </h2>
             
                 <p>
-                    Myprogram implements an autonomous logistics robot using the OMPL library and an RRTConnect algorithm to plan collision-free 
-                    paths between the initial shelf positions and their corresponding destination locations. First, the warehouse map is loaded 
-                    and processed into a grayscale image, and its free space is eroded to increase the safety clearance around obstacles. An affine
-                    transformation is calculated to convert coordinates between Gazebo and image pixels, allowing the robot's position and target 
-                    locations to be represented in the planning map. The path planner checks the validity of each state to avoid obstacles and generates
-                    a simplified path. Once a shelf has been collected, its original position is cleared from the planning map to prevent the robot from 
-                    treating it as an obstacle. The robot follows the planned path using position-based control, adjusting its linear and angular velocities 
-                    according to the distance and orientation error relative to the target. The implementation is organized into several states: PLANNING, 
-                    which generates the path; GO_TO, which controls navigation; TURN_AROUND, which rotates the robot 180 degrees; SHELF, which manages the 
-                    lifting and lowering platform; and RENEW, which updates the shelf index and prepares the next task. This process is repeated until all 
-                    six shelves have been transported to their designated destinations.
+                    My program is based on the AMCL (Adaptive Monte Carlo Localization) approach, using a particle filter to estimate the robot's position
+                    and orientation within a known map. Initially, a population of 100 particles is randomly distributed across the free cells of the map, 
+                    with small Gaussian noise added to their positions and orientations. At each iteration, the robot's odometry is used to calculate its 
+                    movement increments, which are applied to all particles together with Gaussian noise to account for motion uncertainty. The observation 
+                    update is then performed by comparing the real laser measurements with virtual laser scans generated for each particle through ray tracing 
+                    on the map. The difference between both scans is used to calculate an importance weight for each particle, assigning higher probabilities 
+                    to poses that better match the actual sensor readings. A roulette-wheel resampling algorithm is subsequently applied to generate a new 
+                    particle population based on these weights. The robot's estimated pose is calculated using the weighted mean of the particles' positions 
+                    and the circular mean of their orientations. Finally, the estimated position and particle distribution are displayed in the WebGUI. The 
+                    robot also follows a simple finite state machine (FSM), alternating between forward movement and rotation whenever an obstacle is detected
+                    within a specified distance.
                 </p>
             
                 <img
-                    src="images/holonomic.png"
+                    src="images/montecarlo.png"
                     class="project-image"
                     alt="MYHOLONOMIC">
-            
-            <h2>
-                03. My Algorithm: ACKERMAN ROBOT
-            </h2>
-            
-                <p>
-                    My The program implements an autonomous logistics robot with Ackermann steering, using the OMPL library and the RRTConnect
-                    algorithm to generate collision-free paths between the initial shelf positions and their corresponding destinations. The warehouse 
-                    map is loaded and processed into a grayscale image, and its free space is eroded to provide additional clearance around obstacles.
-                    An affine transformation is used to convert coordinates between Gazebo and image pixels, including the robot's orientation. 
-                    Unlike the holonomic version, the planner uses a **Reeds-Shepp state space**, which considers both position and orientation while 
-                    respecting the robot's minimum turning radius, calculated from its wheelbase and maximum steering angle. Once a shelf has been 
-                    collected, its original position is cleared from the planning map. The robot follows the planned trajectory using a position-based 
-                    controller that adjusts its linear and angular velocities according to the distance and orientation error. During the outbound journey, 
-                    the robot moves forward, whereas on the return journey, when carrying a shelf, it follows the path backwards. The implementation is 
-                    organized into four main states: **PLANNING**, which generates a feasible path; **GO_TO**, which controls the robot's movement 
-                    along the trajectory; **SHELF**, which manages the lifting and lowering platform; and **RENEW**, which updates the shelf index 
-                    and prepares the next task. This process is repeated until all six shelves have been transported to their designated destinations.
-                </p>
-            
-                   <img
-                    src="images/ackerman.png"
-                    class="project-image"
-                    alt="MYACKERMAN">
-
         </section>
 
         <!-- NAVIGATION -->
@@ -757,21 +732,11 @@
 
             </p>
             <p>
-                - First, understanding and implementing the OMPL library was challenging and required a considerable amount of time, as I 
-                initially had difficulties understanding how to use its planning algorithms and integrate them into the program.
+               For this exercise, I reused code from a similar assignment in the Mobile Robotics course, which I took a couple of years ago. However, some functions
+                had to be removed or adapted, and two new functions were implemented to handle particle weighting and robot pose estimation. Additionally, the noise 
+                parameters needed to be adjusted to achieve reliable localization. Finding the appropriate values was one of the most challenging parts of the implementation, 
+                as it required considerable testing and calibration to obtain satisfactory results.
 
-            </p>
-
-            <p>
-                - The second challenge was the Ackermann robot itself. Since it has different movement constraints compared to a holonomic 
-                robot, I had to adapt the path planning algorithm and reimplement the robot's turning and navigation methods. Finding a suitable 
-                solution that respected its movement limitations proved to be particularly challenging.
-            </p>
-            <p>
-                - Finally, the last two shelves caused additional difficulties when working with the Ackermann robot. The coordinates provided 
-                in the exercise instructions made the planner interpret their positions as being too close to the warehouse shelf supports. As a result, 
-                the planned paths went through these supports, causing the robot to collide with them. This required additional adjustments to the shelf 
-                coordinates to achieve successful navigation.
             </p>
 
 
@@ -785,10 +750,7 @@
 
 
             <p>
-                There are two videos attached. 
-                The first one, shows the holonomic robot. The second one, shows the ackerman robot. In both cases, I removed the shelves to make 
-                the robot's task easier, as explained in the practice report.
-
+                Video recording negatively affects the algorithm's performance.
             </p>
 
              <!-- <img
@@ -797,18 +759,10 @@
                     alt="planification">--->
 
              <a
-                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi%5Fdiezd%5F2022%5Falumnos%5Furjc%5Fes%2FDocuments%2Famazonwarehouse%2Ewebm&share=cQrHrSeWvbmmTIzTUCQi%5FYy7EgUC146Na5jIN2RS2hl6MNeXxw"
+                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi_diezd_2022_alumnos_urjc_es%2FDocuments%2Fgrabacionroboticamovil%2Fmontecarlo.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQqpIr52W8IeSJBAbyzk2payEgUDAcDUcizR9EeDmZdVrP5F6Q"
                 class="video-link"
                 target="_blank">
-                ▶ Watch the holonomic video
-                
-            </a>
-
-            <a
-                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi%5Fdiezd%5F2022%5Falumnos%5Furjc%5Fes%2FDocuments%2Famazonwarehouseackerman%2Ewebm&share=cQq4v9eDN1QmQYRMGCdAEVHiEgUCbQArmqnCuAjmqI3Jexe3RQ"
-                class="video-link"
-                target="_blank">
-                ▶ Watch the ackerman video
+                ▶ Watch the algorithm video
                 
             </a>
 
