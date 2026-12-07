@@ -7,7 +7,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>P5 — Coming Soon</title>
+    <title>P5 — Montecarlo Laser Loc</title>
 
 
     <style>
@@ -303,7 +303,6 @@
                 color: #4b5563;
             }
 
-
         /* =========================
            PROJECT IMAGES
            ========================= */
@@ -321,6 +320,39 @@
 
             box-shadow:
                 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .small-image {
+            width: 70%;
+            display: block;
+            margin: 25px auto 0;
+        }
+
+        .video-link {
+            /*display: inline-block;
+            
+            margin-top: 10px;*/
+             display: block;
+            width: fit-content;
+            margin: 10px 0 0 auto;
+            
+            padding: 12px 20px;
+            
+            background: #2563eb;
+            
+            color: white;
+            
+            text-decoration: none;
+            
+            border-radius: 7px;
+            
+            transition: 0.2s;
+        }
+
+       
+        
+        .video-link:hover {
+            background: #1d4ed8;
         }
 
 
@@ -354,6 +386,27 @@
 
         .back a:hover {
             background: #1d4ed8;
+        }
+
+        .side-image {
+            position: fixed;
+            width: 200px;
+            height: auto;
+            z-index: 0;
+            opacity: 0.8;
+            border-radius: 20px;
+        }
+        
+        .side-left {
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%) scaleX(-1);
+        }
+        
+        .side-right {
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
         }
 
 
@@ -428,6 +481,8 @@
     <!-- =========================
          NAVIGATION BAR
          ========================= -->
+    <img src="images/side_image.png" class="side-image side-left" alt="">
+    <img src="images/side_image.png" class="side-image side-right" alt="">
 
     <nav class="navbar">
 
@@ -442,7 +497,7 @@
                 Home
             </a>
 
-            <a href="../p1/">
+            <a href="../p1/" >
                 P1
             </a>
 
@@ -481,17 +536,300 @@
 
 
         <h1>
-            Coming Soon
+            Montecarlo Laser Loc
         </h1>
 
 
         <p>
             Irene Diez de Toro
-            2026 - Robotic Software Engineering
+        </p>
+        
+        <p>
+            December 2026 - Robotic Software Engineering
         </p>
 
     </header>
 
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+
+    <main class="content">
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="section">
+
+            <h2>
+                Introduction
+            </h2>
+
+
+            <p>
+                The goal of this exercise is to develop an autonomous localization algorithm for a service robot using a known map of 
+                the environment and its laser sensor. To achieve this, the AMCL (Adaptive Monte Carlo Localization) algorithm is implemented 
+                using a particle filter, incorporating an observation model, a motion model based on odometry, a resampling algorithm 
+                (roulette wheel), and a particle population reset mechanism to recover when the robot becomes lost.
+             </p>
+
+        </section>
+
+
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="section">
+
+            <h2>
+                01. Theorical Concepts
+            </h2>
+
+
+            <p>
+                To create the algorithm solution we needed the next theorical concepts:
+            </p>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-card">
+
+                    <span>
+                        01
+                    </span>
+
+                    <h3>
+                        Probabilistic localization 
+                    </h3>
+
+                    <p>
+                        Probabilistic localization aims to estimate a robot's position and orientation within a known environment by combining information from its 
+                        movement and sensor measurements. Since robot motion and sensor readings are affected by uncertainty, its position cannot be determined accurately 
+                        using a single measurement. Instead, localization is represented as a probability distribution over the possible robot poses. This approach relies on 
+                        three main components. 
+                    </p>
+                    <p>
+                        
+                        First, the probabilistic motion model describes how the robot's position changes as it moves, 
+                        taking into account uncertainties caused by factors such as friction, bumps, wheel slippage, and mechanical imperfections. Odometry can be 
+                        used to estimate the robot's movement, while the model accounts for the errors associated with these measurements.
+                    </p>
+                    <p>
+
+                        Second, the probabilistic observation model evaluates how likely the sensor measurements are at different positions in the environment. 
+                        By comparing the actual sensor readings with the information expected from the known map, it assigns higher probabilities to positions that 
+                        better match the observations.
+                    </p>
+                    <p>
+
+                        Finally, probability fusion combines the information provided by the motion and observation models using Bayes' theorem. At each iteration, 
+                        the robot first predicts its new position based on its movement and then updates this prediction using the latest sensor measurements. Repeating 
+                        this process gradually reduces uncertainty and concentrates the probability distribution around the most likely robot pose.
+                    </p>
+
+                </div>
+
+                <div class="info-card">
+
+                    <span>
+                        02
+                    </span>
+
+                    <h3>
+                        Montecarlo algorithm
+                    </h3>
+
+                    <p>
+                        Monte Carlo Localization (MCL) is a probabilistic localization technique based on particle filters, which estimate the robot's position by representing 
+                        its probability distribution as a set of particles. Each particle represents a possible robot pose (position and orientation) at a given time and is 
+                        assigned an importance weight indicating how likely that pose is according to the available information. 
+
+                    </p>
+                    <p>
+                        As the robot moves, the particles are updated using the motion model, which predicts their new positions while accounting for movement uncertainty. 
+                        The observation model then evaluates how well each particle's predicted sensor measurements match the actual laser readings and the known map. Based 
+                        on this comparison, particles that better explain the observations receive higher weights, while less likely particles receive lower weights.
+                    </p>
+                    <p>
+                        The algorithm also performs a **resampling** step, in which a new population of particles is generated by selecting samples from the current 
+                        population according to their importance weights. This means that particles with higher weights are more likely to be selected, concentrating the 
+                        population around the most probable robot positions. By repeating these steps, the particle distribution gradually converges towards the robot's actual pose.
+
+                        The basic MCL algorithm consists of the following steps:
+
+                        <ul>
+                          <li>1. **Initialization:** Generate an initial set of particles distributed across the environment, assigning the same weight to each particle when 
+                        the robot's initial position is unknown.</li>
+                          <li>2. **Motion update:** Whenever the robot moves, update the position and orientation of each particle using the motion model and the estimated movement 
+                        from odometry.</li>
+                          <li>3. **Observation update:** Read the laser sensor measurements and calculate the importance weight of each particle according to how well its predicted 
+                        observations match the known map.</li>
+                          <li>4. **Resampling:** Generate a new set of particles by sampling from the current population with replacement, giving higher selection probability to 
+                        particles with larger weights.</li>
+                          <li>5. **Iteration:** Replace the previous population with the resampled one and repeat the process as the robot continues moving.</li>
+                        </ul>
+
+                    </p>
+                    <p>
+
+                        Through these repeated prediction, correction, and resampling steps, the algorithm progressively reduces localization uncertainty and provides an
+                        estimate of the robot's most likely position and orientation.
+                    </p>
+
+                </div>
+
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- LOCALIZATION -->
+
+        <section class="section">
+
+            <h2>
+                03. My Algorithm: HOLONOMIC ROBOT
+            </h2>
+            
+                <p>
+                    Myprogram implements an autonomous logistics robot using the OMPL library and an RRTConnect algorithm to plan collision-free 
+                    paths between the initial shelf positions and their corresponding destination locations. First, the warehouse map is loaded 
+                    and processed into a grayscale image, and its free space is eroded to increase the safety clearance around obstacles. An affine
+                    transformation is calculated to convert coordinates between Gazebo and image pixels, allowing the robot's position and target 
+                    locations to be represented in the planning map. The path planner checks the validity of each state to avoid obstacles and generates
+                    a simplified path. Once a shelf has been collected, its original position is cleared from the planning map to prevent the robot from 
+                    treating it as an obstacle. The robot follows the planned path using position-based control, adjusting its linear and angular velocities 
+                    according to the distance and orientation error relative to the target. The implementation is organized into several states: PLANNING, 
+                    which generates the path; GO_TO, which controls navigation; TURN_AROUND, which rotates the robot 180 degrees; SHELF, which manages the 
+                    lifting and lowering platform; and RENEW, which updates the shelf index and prepares the next task. This process is repeated until all 
+                    six shelves have been transported to their designated destinations.
+                </p>
+            
+                <img
+                    src="images/holonomic.png"
+                    class="project-image"
+                    alt="MYHOLONOMIC">
+            
+            <h2>
+                03. My Algorithm: ACKERMAN ROBOT
+            </h2>
+            
+                <p>
+                    My The program implements an autonomous logistics robot with Ackermann steering, using the OMPL library and the RRTConnect
+                    algorithm to generate collision-free paths between the initial shelf positions and their corresponding destinations. The warehouse 
+                    map is loaded and processed into a grayscale image, and its free space is eroded to provide additional clearance around obstacles.
+                    An affine transformation is used to convert coordinates between Gazebo and image pixels, including the robot's orientation. 
+                    Unlike the holonomic version, the planner uses a **Reeds-Shepp state space**, which considers both position and orientation while 
+                    respecting the robot's minimum turning radius, calculated from its wheelbase and maximum steering angle. Once a shelf has been 
+                    collected, its original position is cleared from the planning map. The robot follows the planned trajectory using a position-based 
+                    controller that adjusts its linear and angular velocities according to the distance and orientation error. During the outbound journey, 
+                    the robot moves forward, whereas on the return journey, when carrying a shelf, it follows the path backwards. The implementation is 
+                    organized into four main states: **PLANNING**, which generates a feasible path; **GO_TO**, which controls the robot's movement 
+                    along the trajectory; **SHELF**, which manages the lifting and lowering platform; and **RENEW**, which updates the shelf index 
+                    and prepares the next task. This process is repeated until all six shelves have been transported to their designated destinations.
+                </p>
+            
+                   <img
+                    src="images/ackerman.png"
+                    class="project-image"
+                    alt="MYACKERMAN">
+
+        </section>
+
+        <!-- NAVIGATION -->
+
+        <section class="section">
+
+            <h2>
+                04. Dificulties or Problems Encountered During Development
+            </h2>
+
+
+            <p>
+                In this section, I will explain the problems I encountered during the development of this practice, as well as some issues that I was not able to completely solve.
+
+            </p>
+            <p>
+                - First, understanding and implementing the OMPL library was challenging and required a considerable amount of time, as I 
+                initially had difficulties understanding how to use its planning algorithms and integrate them into the program.
+
+            </p>
+
+            <p>
+                - The second challenge was the Ackermann robot itself. Since it has different movement constraints compared to a holonomic 
+                robot, I had to adapt the path planning algorithm and reimplement the robot's turning and navigation methods. Finding a suitable 
+                solution that respected its movement limitations proved to be particularly challenging.
+            </p>
+            <p>
+                - Finally, the last two shelves caused additional difficulties when working with the Ackermann robot. The coordinates provided 
+                in the exercise instructions made the planner interpret their positions as being too close to the warehouse shelf supports. As a result, 
+                the planned paths went through these supports, causing the robot to collide with them. This required additional adjustments to the shelf 
+                coordinates to achieve successful navigation.
+            </p>
+
+
+        </section>
+
+        <section class="section">
+
+            <h2>
+                05. Video of the algorithm
+            </h2>
+
+
+            <p>
+                There are two videos attached. 
+                The first one, shows the holonomic robot. The second one, shows the ackerman robot. In both cases, I removed the shelves to make 
+                the robot's task easier, as explained in the practice report.
+
+            </p>
+
+             <!-- <img
+                    src="images/planification.png"
+                    class="project-image small-image"
+                    alt="planification">--->
+
+             <a
+                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi%5Fdiezd%5F2022%5Falumnos%5Furjc%5Fes%2FDocuments%2Famazonwarehouse%2Ewebm&share=cQrHrSeWvbmmTIzTUCQi%5FYy7EgUC146Na5jIN2RS2hl6MNeXxw"
+                class="video-link"
+                target="_blank">
+                ▶ Watch the holonomic video
+                
+            </a>
+
+            <a
+                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi%5Fdiezd%5F2022%5Falumnos%5Furjc%5Fes%2FDocuments%2Famazonwarehouseackerman%2Ewebm&share=cQq4v9eDN1QmQYRMGCdAEVHiEgUCbQArmqnCuAjmqI3Jexe3RQ"
+                class="video-link"
+                target="_blank">
+                ▶ Watch the ackerman video
+                
+            </a>
+
+
+        </section>
+
+
+
+
+        <!-- BACK BUTTON -->
+
+        <div class="back">
+
+            <a href="../../">
+                ← Back to Service Robotics Blog
+            </a>
+
+        </div>
+
+
+    </main>
 
 
 
@@ -504,6 +842,14 @@
         <p>
             Service Robotics Blog · P5
         </p>
+
+        <!--<div class="back">
+
+            <a href="../../">
+                ← Back to Service Robotics Blog
+            </a>
+
+        </div>--->
 
     </footer>
 
