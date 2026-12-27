@@ -367,11 +367,11 @@
         <section class="section">
             <h2>Introduction</h2>
             <p>
-                The goal of this exercise is to develop an autonomous localization algorithm for a service robot using a known map of
-                the environment and its laser sensor. To achieve this, the AMCL (Adaptive Monte Carlo Localization) algorithm is implemented
-                using a particle filter, incorporating an observation model, a motion model based on odometry, a resampling algorithm
-                (roulette wheel), and a particle population reset mechanism to recover when the robot becomes lost.
-            </p>
+                The goal of this exercise is to develop an autonomous Formula 1 vehicle capable of navigating different racing circuits 
+                by following a red line using a Deep Learning-based Behavior Cloning approach. To achieve this, a neural network will be 
+                trained on a supervised dataset collected from an expert driver to predict the vehicle's linear and angular velocities (V and W)
+                directly from front-camera images. The trained model will then be integrated into a reactive control loop to drive the vehicle 
+                autonomously, aiming to complete circuits quickly, accurately, and smoothly while remaining close to the red line.
         </section>
 
         <section class="section">
@@ -384,27 +384,11 @@
                 <div class="info-card">
                     <span>01</span>
                     <div class="info-card-content">
-                        <h3>Probabilistic localization</h3>
+                        <h3>End to End Visual Control and CNNs</h3>
                         <p>
-                            Probabilistic localization aims to estimate a robot's position and orientation within a known environment by combining information from its
-                            movement and sensor measurements. Since robot motion and sensor readings are affected by uncertainty, its position cannot be determined accurately
-                            using a single measurement. Instead, localization is represented as a probability distribution over the possible robot poses. This approach relies on
-                            three main components.
-                        </p>
-                        <p>
-                            First, the probabilistic motion model describes how the robot's position changes as it moves,
-                            taking into account uncertainties caused by factors such as friction, bumps, wheel slippage, and mechanical imperfections. Odometry can be
-                            used to estimate the robot's movement, while the model accounts for the errors associated with these measurements.
-                        </p>
-                        <p>
-                            Second, the probabilistic observation model evaluates how likely the sensor measurements are at different positions in the environment.
-                            By comparing the actual sensor readings with the information expected from the known map, it assigns higher probabilities to positions that
-                            better match the observations.
-                        </p>
-                        <p>
-                            Finally, probability fusion combines the information provided by the motion and observation models using Bayes' theorem. At each iteration,
-                            the robot first predicts its new position based on its movement and then updates this prediction using the latest sensor measurements. Repeating
-                            this process gradually reduces uncertainty and concentrates the probability distribution around the most likely robot pose.
+                            End to end visual control uses deep learning to map raw camera images directly to vehicle commands, such as linear velocity 
+                            (v) and angular velocity (w). Convolutional Neural Networks (CNNs), such as PilotNet and ResNet, extract visual features through 
+                            convolutional layers and use fully connected layers to predict these commands.
                         </p>
                     </div>
                 </div>
@@ -412,40 +396,34 @@
                 <div class="info-card">
                     <span>02</span>
                     <div class="info-card-content">
-                        <h3>Montecarlo algorithm</h3>
+                        <h3>Dataset and Model Training</h3>
                         <p>
-                            Monte Carlo Localization (MCL) is a probabilistic localization technique based on particle filters, which estimate the robot's position by representing
-                            its probability distribution as a set of particles. Each particle represents a possible robot pose (position and orientation) at a given time and is
-                            assigned an importance weight indicating how likely that pose is according to the available information.
+                            A dataset consists of camera images paired with their corresponding vehicle commands. Preprocessing includes image resizing, pixel 
+                            normalization and data balancing. Data augmentation techniques, such as flipping, rotation and brightness adjustment, improve model 
+                            robustness and generalization.
                         </p>
                         <p>
-                            As the robot moves, the particles are updated using the motion model, which predicts their new positions while accounting for movement uncertainty.
-                            The observation model then evaluates how well each particle's predicted sensor measurements match the actual laser readings and the known map. Based
-                            on this comparison, particles that better explain the observations receive higher weights, while less likely particles receive lower weights.
+                            A dataset consists of camera images paired with their corresponding vehicle commands. Preprocessing includes image resizing, 
+                            pixel normalization and data balancing. Data augmentation techniques, such as flipping, rotation and brightness adjustment, improve 
+                            model robustness and generalization.
+                        </p>
+                        
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <span>03</span>
+                    <div class="info-card-content">
+                        <h3>Model Evaluation and Deployment</h3>
+                        <p>
+                            Model performance can be evaluated using metrics such as Mean Squared Error (MSE), Mean Absolute Error (MAE) and R-squared (R²). However,
+                            validation metrics alone do not guarantee successful autonomous driving, so the model must also be tested in real-time simulation.
                         </p>
                         <p>
-                            The algorithm also performs a <strong>resampling</strong> step, in which a new population of particles is generated by selecting samples from the current
-                            population according to their importance weights. This means that particles with higher weights are more likely to be selected, concentrating the
-                            population around the most probable robot positions. By repeating these steps, the particle distribution gradually converges towards the robot's actual pose.
+                            Finally, the trained model must be exported to ONNX (Open Neural Network Exchange), an open format that allows interoperability between 
+                            deep learning frameworks. GPU acceleration through NVIDIA CUDA can also improve inference performance.
                         </p>
-                        <p>
-                            The basic MCL algorithm consists of the following steps:
-                        </p>
-                        <ul>
-                            <li>1. <strong>Initialization:</strong> Generate an initial set of particles distributed across the environment, assigning the same weight to each particle when
-                            the robot's initial position is unknown.</li>
-                            <li>2. <strong>Motion update:</strong> Whenever the robot moves, update the position and orientation of each particle using the motion model and the estimated movement
-                            from odometry.</li>
-                            <li>3. <strong>Observation update:</strong> Read the laser sensor measurements and calculate the importance weight of each particle according to how well its predicted
-                            observations match the known map.</li>
-                            <li>4. <strong>Resampling:</strong> Generate a new set of particles by sampling from the current population with replacement, giving higher selection probability to
-                            particles with larger weights.</li>
-                            <li>5. <strong>Iteration:</strong> Replace the previous population with the resampled one and repeat the process as the robot continues moving.</li>
-                        </ul>
-                        <p>
-                            Through these repeated prediction, correction, and resampling steps, the algorithm progressively reduces localization uncertainty and provides an
-                            estimate of the robot's most likely position and orientation.
-                        </p>
+                        
                     </div>
                 </div>
             </div>
@@ -488,7 +466,7 @@
                 Video of the tree circuits.
             </p>
             <a
-                href=""
+                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi_diezd_2022_alumnos_urjc_es%2FDocuments%2Fgrabacionroboticamovil%2Fmontreal.mp4&share=cQpmwGO9cQ6qTJ6HqNGlzVw6EgUD85uRrzhZ6ikMen-Hgqh-eQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
                 class="video-link"
                 target="_blank"
                 rel="noopener noreferrer">
@@ -496,14 +474,14 @@
             </a>
 
              <a
-                href=""
+                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi_diezd_2022_alumnos_urjc_es%2FDocuments%2Fgrabacionroboticamovil%2Fmontmelo.mp4&share=cQp36WHIv1uwSJY-MXtG27guEgUDskpTCDkXiG5yPXP0QuT49w&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
                 class="video-link"
                 target="_blank"
                 rel="noopener noreferrer">
                 ▶ Watch the montmelo video
             </a>
              <a
-                href=""
+                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi_diezd_2022_alumnos_urjc_es%2FDocuments%2Fgrabacionroboticamovil%2Fnurburgring.mp4&share=cQq2pThYZ_CtSaYNS3qFLAyCEgUDDiflZt_7bCqykQtb8DgWnQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
                 class="video-link"
                 target="_blank"
                 rel="noopener noreferrer">
