@@ -657,7 +657,7 @@
         <section class="section">
 
             <h2>
-                03. My Algorithm 
+                02. My Algorithm 
             </h2>
             
                 <p>
@@ -673,13 +673,13 @@
                     the waypoints are distributed along the X and Y axes, with the drone alternating between moving forward and backward 
                     along each line. The initial position of the search is stored in the variables start_x and start_y, which serve as the
                     reference point for calculating the absolute coordinates of each waypoint. This allows the search pattern to be adapted
-                    to the drone's current position when it reaches the designated search area.
+                    to the drone's current position when it reaches the designated search area. Aprox survivors center point: [569468, 4459132].
                 </p>
             
                 <p>
                     The drone then follows the generated trajectory by navigating towards each waypoint using the HAL.set_cmd_pos() function. 
                     At every iteration, the algorithm calculates the distance between the drone's current position and its target position. When 
-                    this distance falls below a predefined tolerance (POSITION_TOLERANCE), the drone is considered to have reached the waypoint, 
+                    this distance falls below a predefined tolerance (POSITION_TOLERANCE = 0.3), the drone is considered to have reached the waypoint, 
                     and the algorithm advances to the next point in the sequence. This process continues until all the waypoints have been visited 
                     or the maximum number of survivors has been detected.
                 </p>
@@ -687,14 +687,16 @@
                 <p>
                     While following the search pattern, the drone continuously captures images using its ventral camera. These images are processed
                     using OpenCV's Haar Cascade classifier to detect faces. To improve detection under different orientations, the system analyzes rotated 
-                    versions of the image. Additionally, a blue color filter is applied to reduce the influence of the surrounding ocean on face detection.
-                    When a face is detected, the system checks whether a survivor has already been registered nearby to avoid counting the same person multiple 
-                    times. If the detection is considered new, the survivor's estimated position is stored and the total number of detected survivors is updated.
+                    versions of the image (angles = [0, 45, 90, 135, 180, 225, 270, 315]). Additionally, a blue color filter is applied to reduce the influence 
+                    of the surrounding ocean on face detection. When a face is detected, the system checks whether a survivor has already been registered nearby 
+                    to avoid counting the same person multiple times. If the detection is considered new, the survivor's estimated position is stored and the total 
+                    number of detected survivors is updated.
                 </p>
             
                 <p>
                     Battery management is integrated into the search process to ensure that the drone can return safely to the rescue boat. Battery consumption is
-                    simulated continuously during flight, and the system interrupts the search when the battery level falls below the predefined threshold of 30%.
+                    simulated continuously during flight (BATTERY -= 0.01, BATTERY += 0.5), and the system interrupts the search when the battery level falls below 
+                    the predefined threshold of 30%.
                     The drone then returns to the rescue boat's location, lands, and recharges its battery. Once the battery is fully charged, it takes off again 
                     and returns to the last recorded search position before continuing its mission. This mechanism allows the drone to resume its exploration without
                     restarting the search pattern from the beginning.
@@ -731,7 +733,7 @@
         <section class="section">
 
             <h2>
-                04. Dificulties or Problems Encountered During Development
+                03. Dificulties or Problems Encountered During Development
             </h2>
 
 
@@ -752,7 +754,7 @@
         <section class="section">
 
             <h2>
-                05. Video of the algorithm
+                04. Video of the algorithm
             </h2>
 
 
