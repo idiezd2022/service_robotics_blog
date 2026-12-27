@@ -437,13 +437,19 @@
                 angular velocity commands (v and w). Images are cropped to remove irrelevant areas, resized to 200 × 66 pixels and normalized before being 
                 fed into the network. The output labels are also normalized, and the dataset is divided into 90% training and 10% validation data. The CNN 
                 consists of five convolutional layers followed by fully connected layers that predict the two vehicle control commands. Training is performed 
-                over 8 epochs, using batches of 128 images, the Adam optimizer and Mean Squared Error (MSE) as the loss function. After each epoch, the validation 
-                loss is calculated, and the best-performing model is saved. Once trained, the model is exported to ONNX format, including an additional step 
-                to recover the original scale of the predicted velocities. I then implemented an inference script that loads the ONNX model using ONNX Runtime 
-                and processes images received from the vehicle's front camera through the HAL interface. Each image undergoes the same preprocessing steps used 
-                during training before being passed to the network. The predicted linear and angular velocities are sent to the vehicle. This control loop runs
-                at 50 Hz, allowing the vehicle to autonomously follow the track based on the visual information captured by its camera.
+                over 8 epochs, using batches of 128 images, the Adam optimizer rate of 0.001 and Mean Squared Error (MSE) as the loss function. After each epoch, 
+                the validation loss is calculated, and the best-performing model is saved. Once trained, the model is exported to ONNX format, including an 
+                additional step to recover the original scale of the predicted velocities. I then implemented an inference script that loads the ONNX model 
+                using ONNX Runtime and processes images received from the vehicle's front camera through the HAL interface. Each image undergoes the same 
+                preprocessing steps used during training before being passed to the network. The predicted linear and angular velocities are sent to the vehicle. 
+                This control loop runs at 50 Hz, allowing the vehicle to autonomously follow the track based on the visual information captured by its camera. 
             </p>
+
+            <ul>
+                <li>1. <strong>Montreal time:</strong> 352 seconds to end the circuit. </li>
+                <li>2. <strong>Montmelo time:</strong> 176 seconds to end the circuit.</li>
+                <li>3. <strong>Nurburgring time:</strong> 160 seconds to end the circuit.</li>
+            </ul>
             <img src="images/nurburgring" class="project-image" alt="End To End Visual Control Result">
         </section>
 
@@ -453,10 +459,10 @@
                 In this section, I will explain the problems I encountered during the development of this practice, as well as some issues that I was not able to completely solve.
             </p>
             <p>
-                For this exercise, I reused code from a similar assignment in the Mobile Robotics course, which I took a couple of years ago. However, some functions
-                had to be removed or adapted, and two new functions were implemented to handle particle weighting and robot pose estimation. Additionally, the noise
-                parameters needed to be adjusted to achieve reliable localization. Finding the appropriate values was one of the most challenging parts of the implementation,
-                as it required considerable testing and calibration to obtain satisfactory results.
+                The main limitation I encountered during this project was related to the dataset. Due to the limited time available for this exercise, 
+                especially compared to the previous assignment, I was unable to dedicate enough time to creating and collecting my own dataset. I was also 
+                initially unsure about the best approach to generate and label the training data. Therefore, I decided to use the combined dataset provided 
+                in the exercise documentation, which allowed me to focus on implementing, training and testing the neural network.
             </p>
         </section>
 
