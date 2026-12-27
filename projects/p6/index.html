@@ -432,19 +432,19 @@
         <section class="section">
             <h2>02. My Algorithm</h2>
             <p>
-                My program is based on the AMCL (Adaptive Monte Carlo Localization) approach, using a particle filter to estimate the robot's position
-                and orientation within a known map. Initially, a population of 100 particles is randomly distributed across the free cells of the map,
-                with small Gaussian noise added to their positions and orientations. At each iteration, the robot's odometry is used to calculate its
-                movement increments, which are applied to all particles together with Gaussian noise to account for motion uncertainty. The observation
-                update is then performed by comparing the real laser measurements with virtual laser scans generated for each particle through ray tracing
-                on the map. The difference between both scans is used to calculate an importance weight for each particle, assigning higher probabilities
-                to poses that better match the actual sensor readings. A roulette-wheel resampling algorithm is subsequently applied to generate a new
-                particle population based on these weights. The robot's estimated pose is calculated using the weighted mean of the particles' positions
-                and the circular mean of their orientations. Finally, the estimated position and particle distribution are displayed in the WebGUI. The
-                robot also follows a simple finite state machine (FSM), alternating between forward movement and rotation whenever an obstacle is detected
-                within a specified distance.
+                My program is implemented by a Convolutional Neural Network (CNN) based on the PilotNet architecture to develop an end-to-end autonomous 
+                driving system. The network is trained using the combined dataset, which contains camera images paired with their corresponding linear and 
+                angular velocity commands (v and w). Images are cropped to remove irrelevant areas, resized to 200 × 66 pixels and normalized before being 
+                fed into the network. The output labels are also normalized, and the dataset is divided into 90% training and 10% validation data. The CNN 
+                consists of five convolutional layers followed by fully connected layers that predict the two vehicle control commands. Training is performed 
+                over 8 epochs, using batches of 128 images, the Adam optimizer and Mean Squared Error (MSE) as the loss function. After each epoch, the validation 
+                loss is calculated, and the best-performing model is saved. Once trained, the model is exported to ONNX format, including an additional step 
+                to recover the original scale of the predicted velocities. I then implemented an inference script that loads the ONNX model using ONNX Runtime 
+                and processes images received from the vehicle's front camera through the HAL interface. Each image undergoes the same preprocessing steps used 
+                during training before being passed to the network. The predicted linear and angular velocities are sent to the vehicle. This control loop runs
+                at 50 Hz, allowing the vehicle to autonomously follow the track based on the visual information captured by its camera.
             </p>
-            <img src="images/montecarlo.png" class="project-image" alt="Montecarlo localization result">
+            <img src="images/nurburgring" class="project-image" alt="End To End Visual Control Result">
         </section>
 
         <section class="section">
