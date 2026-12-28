@@ -445,11 +445,37 @@
                 This control loop runs at 50 Hz, allowing the vehicle to autonomously follow the track based on the visual information captured by its camera. 
             </p>
 
+            <img src="images/nurburgring.png" class="project-image" alt="Training End To End Visual Control Result">
+
+            <p>
+                To generate my own training dataset, I implemented an expert driver based on OpenCV and PID control. The system detects the red line by converting 
+                camera images to HSV and applying colour thresholding. It then calculates the line's centroid to determine the steering error and uses a PID controller 
+                to compute the angular velocity, while adjusting the linear speed according to the error. When the line is lost, the vehicle stops and attempts to search 
+                for it again. During navigation, one image out of every five frames is saved, together with its corresponding linear and angular velocity commands, in a
+                CSV file. This produces a supervised dataset containing camera images and their corresponding control commands, which can later be used to train the neural network.
+            </p>
+            
+            <p>
+                Times of the circuits by the dataset of the documentation.
+            </p>
+
             <ul>
                 <li>1. <strong>Montreal time:</strong> 352 seconds to end the circuit. </li>
                 <li>2. <strong>Montmelo time:</strong> 176 seconds to end the circuit.</li>
                 <li>3. <strong>Nurburgring time:</strong> 160 seconds to end the circuit.</li>
             </ul>
+
+             <p>
+                Times of the circuits by my own dataset.
+            </p>
+
+            <ul>
+                <li>1. <strong>Montreal time:</strong> 318 seconds to end the circuit. </li>
+                <li>2. <strong>Montmelo time:</strong> 220 seconds to end the circuit. *Section dificulties: manual repositioning</li>
+                <li>3. <strong>Nurburgring time:</strong> 146 seconds to end the circuit.</li>
+            </ul>
+
+            
             <img src="images/nurburgring.png" class="project-image" alt="End To End Visual Control Result">
         </section>
 
@@ -459,40 +485,36 @@
                 In this section, I will explain the problem I encountered during the development of this practice.
             </p>
             <p>
-                The main limitation I encountered during this project was related to the dataset. Due to the limited time available for this exercise, 
-                especially compared to the previous assignment, I was unable to dedicate enough time to creating and collecting my own dataset. I was also 
-                initially unsure about the best approach to generate and label the training data. Therefore, I decided to use the combined dataset provided 
-                in the exercise documentation, which allowed me to focus on implementing, training and testing the neural network.
+                The main difficulty I encountered during this project was related to creating my own dataset. Although I managed to collect and use my own training data, 
+                I initially struggled with understanding where to start and how to properly generate and label the dataset. A second issue appeared when testing my model on 
+                the second circuit, Montmeló. At one particular corner, the vehicle tends to move away from the red line and eventually gets stuck, as shown in the video, 
+                requiring manual repositioning. I believe this behaviour is related to the training dataset, since the expert driver deviated slightly more than usual from 
+                the line when collecting data for that specific corner. As a result, the model may have learned an incorrect trajectory and struggles to recover once it loses 
+                the line. Interestingly, when using the PID-based controller, the vehicle is able to recover autonomously in the same situation.
             </p>
         </section>
 
         <section class="section">
             <h2>04. Video of the algorithm</h2>
             <p>
-                Video of the tree circuits.
+                Video of the tree circuits in both cases.
             </p>
             <a
-                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi_diezd_2022_alumnos_urjc_es%2FDocuments%2Fgrabacionroboticamovil%2Fmontreal.mp4&share=cQpmwGO9cQ6qTJ6HqNGlzVw6EgUD85uRrzhZ6ikMen-Hgqh-eQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
+                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi_diezd_2022_alumnos_urjc_es%2FDocuments%2Fgrabacionroboticamovil%2Fdocudataset.mp4&share=cQpvS9ONdW_qToe2jjIea7_SEgUDqFydQYQDB2HP462O7V_A8w&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
                 class="video-link"
                 target="_blank"
                 rel="noopener noreferrer">
-                ▶ Watch the montreal video
+                ▶ Watch the documentation dataset video
             </a>
 
              <a
-                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi_diezd_2022_alumnos_urjc_es%2FDocuments%2Fgrabacionroboticamovil%2Fmontmelo.mp4&share=cQp36WHIv1uwSJY-MXtG27guEgUDskpTCDkXiG5yPXP0QuT49w&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
+                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi_diezd_2022_alumnos_urjc_es%2FDocuments%2Fgrabacionroboticamovil%2Fmydataset.mp4&share=cQr1froA9asaQZpGyvwBtPu2EgUDzNguREMgtjro9eQd3Bv0FA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
                 class="video-link"
                 target="_blank"
                 rel="noopener noreferrer">
-                ▶ Watch the montmelo video
+                ▶ Watch my dataset video
             </a>
-             <a
-                href="https://urjc-my.sharepoint.com/:v:/r/personal/i_diezd_2022_alumnos_urjc_es/_layouts/15/stream.aspx?id=%2Fpersonal%2Fi_diezd_2022_alumnos_urjc_es%2FDocuments%2Fgrabacionroboticamovil%2Fnurburgring.mp4&share=cQq2pThYZ_CtSaYNS3qFLAyCEgUDDiflZt_7bCqykQtb8DgWnQ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
-                class="video-link"
-                target="_blank"
-                rel="noopener noreferrer">
-                ▶ Watch the nurburgring video
-            </a>
+            
         </section>
 
         <div class="back">
